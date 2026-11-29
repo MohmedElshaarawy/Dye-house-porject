@@ -127,15 +127,28 @@ html, body {
 }
 
 
-/* --- 4b. Hero: static headline + looping small line, CSS only.
-   The headline is plain static text: no clip, no animation, full box at first
-   paint, so it is the LCP candidate and nothing can delay or resize it.
-   Only the small line loops (types, holds, deletes, forever). It lives in a
-   fixed-height grid cell, so its animation cannot move the headline. --- */
+/* --- 4b. Hero: both phrases, crossfade loop, delayed start.
+   First paint shows the first phrase, static, fully painted and unclipped, so
+   it is the LCP candidate and nothing competes with it. The loop only begins
+   --hero-loop-delay after the animation timeline starts, well past the LCP
+   window. Grid stacking keeps every phrase in the same box: no clipping, no
+   reflow, CLS stays 0. --- */
+:root { --hero-loop-delay: 5s; }
+
 .hero-type {
     font-size: clamp(1.3rem, 7.2vw, 3.75rem);
     line-height: 1.16;
     text-align: center;
+}
+
+.hero-title {
+    display: grid;
+    justify-items: center;
+}
+
+.hero-title > span {
+    grid-area: 1 / 1;
+    width: 100%;
 }
 
 .hero-type-sub {
@@ -146,60 +159,43 @@ html, body {
     min-height: 1.5em;
 }
 
-.hero-loop {
+.hero-type-sub > span {
     grid-area: 1 / 1;
-    display: inline-flex;
-    align-items: baseline;
-    white-space: nowrap;
-    clip-path: inset(0 100% 0 0);
-    animation-duration: 7s;
+}
+
+.hero-phrase,
+.hero-sub {
+    animation-duration: 11s;
     animation-iteration-count: infinite;
-    animation-timing-function: steps(10, end);
-    will-change: clip-path;
+    animation-timing-function: ease-in-out;
+    animation-delay: var(--hero-loop-delay);
+    animation-fill-mode: backwards;
+    will-change: opacity, transform;
 }
 
-.hero-loop-a { animation-name: heroLoopA; }
-.hero-loop-b { animation-name: heroLoopB; }
+.hero-phrase-1, .hero-sub-1 { animation-name: heroPair1; }
+.hero-phrase-2, .hero-sub-2 { animation-name: heroPair2; }
 
-.hero-caret {
-    display: inline-block;
-    width: 3px;
-    height: 1.05em;
-    background-color: #60A5FA;
-    margin-left: 6px;
-    vertical-align: -0.1em;
-    animation: blinkCaret 0.75s steps(1) infinite;
+@keyframes heroPair1 {
+    0%   { opacity: 1; transform: translateY(0); }
+    42%  { opacity: 1; transform: translateY(0); }
+    47%  { opacity: 0; transform: translateY(-8px); }
+    50%  { opacity: 0; transform: translateY(-8px); }
+    95%  { opacity: 0; transform: translateY(-8px); }
+    100% { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes blinkCaret {
-    0%, 49.99%  { opacity: 1; }
-    50%, 100%   { opacity: 0; }
-}
-
-@keyframes heroLoopA {
-    0%    { clip-path: inset(0 100% 0 0); }
-    22%   { clip-path: inset(0 0 0 0); }
-    42%   { clip-path: inset(0 0 0 0); }
-    54%   { clip-path: inset(0 100% 0 0); }
-    100%  { clip-path: inset(0 100% 0 0); }
-}
-
-@keyframes heroLoopB {
-    0%    { clip-path: inset(0 100% 0 0); }
-    52%   { clip-path: inset(0 100% 0 0); }
-    74%   { clip-path: inset(0 0 0 0); }
-    92%   { clip-path: inset(0 0 0 0); }
-    100%  { clip-path: inset(0 100% 0 0); }
+@keyframes heroPair2 {
+    0%   { opacity: 0; transform: translateY(8px); }
+    42%  { opacity: 0; transform: translateY(8px); }
+    47%  { opacity: 1; transform: translateY(0); }
+    95%  { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(8px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero-loop {
-        animation: none !important;
-        clip-path: none !important;
-    }
-    .hero-loop-a { display: none !important; }
-    .hero-loop-b { display: inline-flex !important; }
-    .hero-caret { display: none !important; }
+    .hero-phrase, .hero-sub { animation: none !important; }
+    .hero-phrase-2, .hero-sub-2 { display: none !important; }
 }
 
 /* --- 5. Mobile Menu Transition --- */
