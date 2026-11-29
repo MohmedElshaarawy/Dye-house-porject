@@ -127,75 +127,120 @@ html, body {
 }
 
 
-/* --- 4b. Hero: both phrases, crossfade loop, delayed start.
-   First paint shows the first phrase, static, fully painted and unclipped, so
-   it is the LCP candidate and nothing competes with it. The loop only begins
-   --hero-loop-delay after the animation timeline starts, well past the LCP
-   window. Grid stacking keeps every phrase in the same box: no clipping, no
-   reflow, CLS stays 0. --- */
-:root { --hero-loop-delay: 5s; }
-
+/* --- 4b. Hero typewriter: types once on load, then holds.
+   The text keeps its full layout box (clip-path only), so the browser paints
+   the final size immediately and the metric stays stable. --- */
 .hero-type {
+    display: grid;
+    justify-items: center;
     font-size: clamp(1.3rem, 7.2vw, 3.75rem);
     line-height: 1.16;
     text-align: center;
 }
 
-.hero-title {
-    display: grid;
-    justify-items: center;
+.hero-type-sub {
+    font-size: clamp(0.95rem, 4.2vw, 1.5rem);
+    line-height: 1.3;
 }
 
-.hero-title > span {
+.hero-group {
     grid-area: 1 / 1;
+    display: grid;
+    justify-items: center;
     width: 100%;
 }
 
-.hero-type-sub {
-    display: grid;
-    justify-items: center;
-    font-size: clamp(0.95rem, 4.2vw, 1.5rem);
-    line-height: 1.3;
-    min-height: 1.5em;
+.hero-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
 }
 
-.hero-type-sub > span {
-    grid-area: 1 / 1;
+.hero-typed {
+    display: inline-block;
+    white-space: nowrap;
+    max-width: 100%;
+    clip-path: inset(0 100% 0 0);
+    animation-duration: 6s;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+    animation-timing-function: steps(24, end);
 }
 
-.hero-phrase,
-.hero-sub {
-    animation-duration: 11s;
-    animation-iteration-count: infinite;
-    animation-timing-function: ease-in-out;
-    animation-delay: var(--hero-loop-delay);
-    animation-fill-mode: backwards;
-    will-change: opacity, transform;
+.hero-caret {
+    display: inline-block;
+    width: 3px;
+    height: 1.05em;
+    background-color: #60A5FA;
+    margin-left: 6px;
+    vertical-align: -0.1em;
+    opacity: 0;
+    animation: blinkCaret 0.75s steps(1) infinite;
 }
 
-.hero-phrase-1, .hero-sub-1 { animation-name: heroPair1; }
-.hero-phrase-2, .hero-sub-2 { animation-name: heroPair2; }
+.hero-group-1 .hero-line:nth-child(1) .hero-typed { animation-name: typeG1L1; }
+.hero-group-1 .hero-line:nth-child(2) .hero-typed { animation-name: typeG1L2; }
+.hero-group-2 .hero-line:nth-child(1) .hero-typed { animation-name: typeG2L1; }
+.hero-group-2 .hero-line:nth-child(2) .hero-typed { animation-name: typeG2L2; }
 
-@keyframes heroPair1 {
-    0%   { opacity: 1; transform: translateY(0); }
-    42%  { opacity: 1; transform: translateY(0); }
-    47%  { opacity: 0; transform: translateY(-8px); }
-    50%  { opacity: 0; transform: translateY(-8px); }
-    95%  { opacity: 0; transform: translateY(-8px); }
-    100% { opacity: 1; transform: translateY(0); }
+.hero-group-1 .hero-caret { animation: blinkCaret 0.75s steps(1) infinite, caretGate1 6s linear 1 forwards; }
+.hero-group-2 .hero-caret { animation: blinkCaret 0.75s steps(1) infinite, caretGate2 6s linear 1 forwards; }
+
+@keyframes caretGate1 {
+    0%     { visibility: visible; }
+    49.99% { visibility: visible; }
+    50%    { visibility: hidden; }
+    100%   { visibility: hidden; }
 }
 
-@keyframes heroPair2 {
-    0%   { opacity: 0; transform: translateY(8px); }
-    42%  { opacity: 0; transform: translateY(8px); }
-    47%  { opacity: 1; transform: translateY(0); }
-    95%  { opacity: 1; transform: translateY(0); }
-    100% { opacity: 0; transform: translateY(8px); }
+@keyframes caretGate2 {
+    0%     { visibility: hidden; }
+    49.99% { visibility: hidden; }
+    50%    { visibility: visible; }
+    100%   { visibility: visible; }
+}
+
+@keyframes typeG1L1 {
+    0%    { clip-path: inset(0 100% 0 0); }
+    15%   { clip-path: inset(0 0 0 0); }
+    50%   { clip-path: inset(0 0 0 0); }
+    50.01%{ clip-path: inset(0 100% 0 0); }
+    100%  { clip-path: inset(0 100% 0 0); }
+}
+
+@keyframes typeG1L2 {
+    0%    { clip-path: inset(0 100% 0 0); }
+    15%   { clip-path: inset(0 100% 0 0); }
+    23.3% { clip-path: inset(0 0 0 0); }
+    50%   { clip-path: inset(0 0 0 0); }
+    50.01%{ clip-path: inset(0 100% 0 0); }
+    100%  { clip-path: inset(0 100% 0 0); }
+}
+
+@keyframes typeG2L1 {
+    0%    { clip-path: inset(0 100% 0 0); }
+    50%   { clip-path: inset(0 100% 0 0); }
+    65%   { clip-path: inset(0 0 0 0); }
+    100%  { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes typeG2L2 {
+    0%    { clip-path: inset(0 100% 0 0); }
+    65%   { clip-path: inset(0 100% 0 0); }
+    73.3% { clip-path: inset(0 0 0 0); }
+    100%  { clip-path: inset(0 0 0 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero-phrase, .hero-sub { animation: none !important; }
-    .hero-phrase-2, .hero-sub-2 { display: none !important; }
+    .hero-typed {
+        animation: none !important;
+        clip-path: none !important;
+    }
+    .hero-group-1 { display: none !important; }
+    .hero-group-2 { display: grid !important; }
+    .hero-caret { display: none !important; }
 }
 
 /* --- 5. Mobile Menu Transition --- */
