@@ -4,39 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jade-Textile | Fabric Dyeing & Finishing Plant - Ismailia</title>
+    <meta name="description" content="Jade-Textile Dye house in Ismailia: fabric dyeing and finishing plant systems, production records and staff training & assessments.">
     
-    <!-- Google Fonts (Inter) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="icon" href="./imgs/logo.jpg" type="image/x-icon">
+    <link rel="icon" href="./imgs/logo.webp" type="image/x-icon">
     <link rel="stylesheet" href="./style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <!-- Tailwind CSS CDN -->
- <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Tailwind Config -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        primary: '#1E3A8A',
-                        secondary: '#2563EB',
-                        accent: '#F59E0B',
-                        dark: '#0F172A',
-                        light: '#F8FAFC'
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="./assets/vendor/fontawesome/css/all.min.css">
     
     <!-- AOS Library CSS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="./assets/vendor/aos/aos.css" rel="stylesheet">
+    <!-- Tailwind: built locally (no CDN) -->
+    <link rel="stylesheet" href="./tailwind.css">
 </head>
 
 <body class="font-sans text-gray-800 bg-light antialiased selection:bg-secondary selection:text-white">
@@ -50,7 +27,7 @@
             <div class="flex-shrink-0 flex items-center">
                 <a href="#home" class="flex items-center gap-2 group">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white font-extrabold text-xl shadow-lg transform group-hover:scale-105 transition-transform overflow-hidden">
-                        <img src="imgs/logo.jpg" alt="logo" class="w-full h-full object-cover">
+                        <img src="imgs/logo.webp" alt="logo" class="w-full h-full object-cover">
                     </div>
                     <span class="font-bold text-xl sm:text-2xl text-primary tracking-wide">Jade<span class="text-secondary">Textile - Dye house</span></span>
                 </a>
@@ -88,7 +65,9 @@
     <!-- Hero Section with Dynamic JS Background Slideshow -->
     <section id="home" class="h-screen flex items-center justify-center relative pt-20 overflow-hidden">
     
-        <div id="hero-bg-container" class="absolute inset-0 z-0"></div>
+        <div id="hero-bg-container" class="absolute inset-0 z-0">
+            <div class="hero-slide active"><img src="./imgs/hero/bg1-900.webp" srcset="./imgs/hero/bg1-900.webp 900w, ./imgs/hero/bg1-1400.webp 1400w" sizes="100vw" width="900" height="417" alt="" fetchpriority="high" decoding="async"></div>
+        </div>
         
         <!-- Overlay -->
         <div class="absolute inset-0 bg-slate-950/75 z-[1]"></div>
@@ -96,12 +75,13 @@
         <!-- Hero Content -->
         <div class="relative z-10 text-center px-4 max-w-4xl mx-auto" data-aos="fade-up" data-aos-duration="1000">
      <div class="text-center p-8 max-w-4xl w-full">
-        <h1 id="title-text" class="animate-slide-text text-4xl sm:text-5xl md:text-6xl font-extrabold text-white mb-6 leading-tight drop-shadow-lg">
-      Total Things Completed 2026 505 
-      <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-blue-200 to-white"></span>
+        <h1 id="title-text" class="hero-type text-white mb-6 leading-tight drop-shadow-lg">
+      <span class="hero-group hero-group-1"><span class="hero-line"><span class="hero-typed">Total Things Completed</span><span class="hero-caret" aria-hidden="true"></span></span></span>
+      <span class="hero-group hero-group-2"><span class="hero-line"><span class="hero-typed">Weekly Production Record</span><span class="hero-caret" aria-hidden="true"></span></span></span>
     </h1>
-    <p id="subtitle-text" class="animate-slide-text text-lg sm:text-xl text-blue-100 mb-10 max-w-2xl mx-auto drop-shadow-md leading-relaxed">
-      Weekly production Record 304,000 Kgs 
+    <p id="subtitle-text" class="hero-type hero-type-sub text-blue-100 mb-10 mx-auto drop-shadow-md">
+      <span class="hero-group hero-group-1"><span class="hero-line"><span class="hero-typed">2026 505</span></span></span>
+      <span class="hero-group hero-group-2"><span class="hero-line"><span class="hero-typed">304,000 Kgs</span></span></span>
     </p>
    </div>
         </div>
@@ -126,7 +106,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div class="relative rounded-2xl overflow-hidden shadow-2xl group" data-aos="fade-right" data-aos-duration="800">
                     <div class="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-all duration-500 z-10"></div>
-                    <img src="./imgs/2.png" loading="lazy" decoding="async" alt="Jade-Textile Factory" class="w-full h-[400px] object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    <img src="./imgs/cards/2-800.webp" srcset="./imgs/cards/2-400.webp 400w, ./imgs/cards/2-800.webp 800w" sizes="(min-width: 1024px) 600px, 92vw" width="800" height="527" loading="lazy" decoding="async" alt="Jade-Textile Factory" class="w-full h-[400px] object-cover transform group-hover:scale-105 transition-transform duration-700">
                 </div>
                 
                 <div class="space-y-6" data-aos="fade-left" data-aos-duration="800">
@@ -249,7 +229,7 @@
                 </div>
 
                 <div class="relative rounded-2xl overflow-hidden shadow-2xl group" data-aos="fade-left">
-                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" loading="lazy" decoding="async" alt="Industrial machinery" class="w-full h-[400px] object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    <img src="./imgs/photos/1581091226825-a6a2a5aee158-1200.webp" loading="lazy" decoding="async" alt="Industrial machinery" class="w-full h-[400px] object-cover transform group-hover:scale-105 transition-transform duration-700">
                 </div>
             </div>
         </div>
@@ -311,7 +291,7 @@
 
                 <!-- Form -->
                 <div class="lg:col-span-2 bg-white rounded-2xl shadow-xl p-8 relative" data-aos="fade-left">
-                    <form id="contactForm" class="space-y-6">
+                    <form id="contactForm" class="space-y-6" action="mailto:info@jadetextile.com" method="post" enctype="text/plain">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
                                 <label for="name" class="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
@@ -343,8 +323,8 @@
                         <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center mb-4">
                             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                         </div>
-                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Message Sent Successfully!</h3>
-                        <p class="text-gray-600 mb-6">Thank you for getting in touch with Jade-Textile. Our plant team will contact you shortly.</p>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">One step left: press Send</h3>
+                        <p class="text-gray-600 mb-6">Your email app is opening with your message ready to send. Press Send and our plant team will get back to you. If nothing opened, email us directly at <a href="mailto:info@jadetextile.com" class="text-secondary font-semibold underline">info@jadetextile.com</a>.</p>
                         <button type="button" onclick="resetForm()" class="px-6 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold rounded-xl transition-colors">
                             Send Another Message
                         </button>
@@ -364,7 +344,7 @@
                 <div class="space-y-4">
                     <div class="flex items-center gap-2">
                         <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white font-extrabold text-lg shadow-lg overflow-hidden">
-                            <img src="imgs/logo.jpg" alt="logo" class="w-full h-full object-cover">
+                            <img src="imgs/logo.webp" alt="logo" class="w-full h-full object-cover">
                         </div>
                         <span class="font-bold text-xl text-white tracking-wide">Jade<span class="text-secondary">Textile</span></span>
                     </div>
@@ -401,7 +381,7 @@
                 </div>
             </div>
             <!-- Bottom Copyright Bar -->
-            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-400">
                 <p>&copy; 2026 Jade-Textile Dyehouse - Ismailia. All rights reserved.</p>
                 <div class="flex items-center gap-6">
                     <span class="hover:text-gray-400 cursor-pointer transition-colors">Privacy Policy</span>
@@ -413,7 +393,7 @@
     <!-- Footer End -->
 
     <!-- AOS Library JS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="./assets/vendor/aos/aos.js"></script>
     <script src="./main.js"></script>
 </body>
 </html>

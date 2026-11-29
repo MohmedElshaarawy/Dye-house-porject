@@ -9,12 +9,15 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     // 1.1 AOS Animation Library Initialization
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     if (typeof AOS !== 'undefined') {
         AOS.init({
             duration: 700,
             once: true,
             offset: 60,
-            easing: 'ease-out-cubic'
+            easing: 'ease-out-cubic',
+            disable: prefersReducedMotion
         });
     }
 
@@ -30,9 +33,6 @@ document.addEventListener("DOMContentLoaded", function () {
     // 1.5 Animated KPI Counters (Home page only)
     initCounters();
 
-    // 1.6 Production Records Typing Effect (Home page only)
-    initTypingEffect();
-
     // 1.7 Contact Form Submission (Home page only)
     initContactForm();
 
@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // 1.9 Global Keyboard Shortcuts (e.g. Esc to close Viewers)
     initGlobalShortcuts();
 
-    // 1.10 Home Page ScrollSpy for Active Navigation Link
+    // 1.11 Home Page ScrollSpy for Active Navigation Link
     initHomeScrollSpy();
 });
 
@@ -102,7 +102,7 @@ function initMobileMenu() {
 
 
 // ==========================================================================
-// 3. Hero Section Slideshow & Typing (Home Page)
+// 3. Hero Section Slideshow (Home Page)
 // ==========================================================================
 
 /**
@@ -112,28 +112,43 @@ function initHeroSlideshow() {
     const bgContainer = document.getElementById('hero-bg-container');
     if (!bgContainer) return;
 
-    const heroImages = [
-        "imgs/bg1.jpeg",
-        "imgs/bg2.jpeg",
-        "imgs/bg3.jpeg",
-        "imgs/bg4.jpeg",
-        "imgs/bg5.jpg"
-    ];
+    const heroImages = ['bg2', 'bg3', 'bg4', 'bg5'];
+    const slides = Array.from(bgContainer.querySelectorAll('.hero-slide'));
 
-    // Preload images to eliminate lag
-    heroImages.forEach(src => {
-        const img = new Image();
-        img.src = src;
-    });
-
-    heroImages.forEach((imgUrl, index) => {
+    heroImages.forEach((name, i) => {
+        const index = i + 1;
         const slide = document.createElement('div');
         slide.className = `hero-slide ${index === 0 ? 'active' : ''}`;
-        slide.style.backgroundImage = `url('${imgUrl}')`;
+        slide.dataset.name = name;
+
+        const img = document.createElement('img');
+        img.alt = '';
+        img.decoding = 'async';
+        img.width = 900;
+        img.height = 600;
+
+        // The first slide is static markup so the browser finds it at parse time.
+        if (index === 0) {
+            img.src = `imgs/hero/${name}-900.webp`;
+            img.srcset = `imgs/hero/${name}-900.webp 900w, imgs/hero/${name}-1400.webp 1400w`;
+            img.sizes = '(min-width: 768px) 100vw, 100vw';
+            img.fetchPriority = 'high';
+        }
+
+        slide.appendChild(img);
         bgContainer.appendChild(slide);
+        slides.push(slide);
     });
 
-    const slides = bgContainer.querySelectorAll('.hero-slide');
+    const hydrate = (slide) => {
+        const img = slide.querySelector('img');
+        if (!img || img.getAttribute('src')) return;
+        const name = slide.dataset.name;
+        img.src = `imgs/hero/${name}-900.webp`;
+        img.srcset = `imgs/hero/${name}-900.webp 900w, imgs/hero/${name}-1400.webp 1400w`;
+        img.sizes = '(min-width: 768px) 100vw, 100vw';
+    };
+
     if (slides.length <= 1) return;
 
     let currentIndex = 0;
@@ -142,71 +157,23 @@ function initHeroSlideshow() {
     const startSlider = () => {
         if (slideInterval) clearInterval(slideInterval);
         slideInterval = setInterval(() => {
-            // Pause transitions if browser tab is not active to save battery & CPU
             if (document.hidden) return;
-
             slides[currentIndex].classList.remove('active');
             currentIndex = (currentIndex + 1) % slides.length;
+            hydrate(slides[currentIndex]);
             slides[currentIndex].classList.add('active');
         }, 6000);
     };
 
     startSlider();
+
+    // Keep the original behaviour: every slide is loaded up front, but only after
+    // the first paint so it never competes with the hero.
+    window.addEventListener('load', () => slides.forEach(hydrate));
+
     document.addEventListener('visibilitychange', () => {
         if (!document.hidden && !slideInterval) startSlider();
     });
-}
-
-/**
- * Typewriter effect for latest production milestones
- */
-function initTypingEffect() {
-    const titleEl = document.getElementById('title-text');
-    const subtitleEl = document.getElementById('subtitle-text');
-    if (!titleEl || !subtitleEl) return;
-
-    const data = [
-        { title: "Total Things Completed ", subtitle: "2026 505 " },
-        { title: "Weekly Production Record ", subtitle: "304,000 Kgs " }
-    ];
-
-    let textIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-
-    function typeEffect() {
-        if (document.hidden) {
-            setTimeout(typeEffect, 300);
-            return;
-        }
-
-        const currentTitle = data[textIndex].title;
-        const currentSubtitle = data[textIndex].subtitle;
-
-        if (isDeleting) {
-            charIndex--;
-        } else {
-            charIndex++;
-        }
-
-        titleEl.innerText = currentTitle.substring(0, charIndex);
-        subtitleEl.innerText = currentSubtitle.substring(0, Math.floor((charIndex / currentTitle.length) * currentSubtitle.length));
-
-        let typeSpeed = isDeleting ? 40 : 80;
-
-        if (!isDeleting && charIndex === currentTitle.length) {
-            typeSpeed = 2200;
-            isDeleting = true;
-        } else if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            textIndex = (textIndex + 1) % data.length;
-            typeSpeed = 400;
-        }
-
-        setTimeout(typeEffect, typeSpeed);
-    }
-
-    setTimeout(typeEffect, 500);
 }
 
 
@@ -220,6 +187,16 @@ function initTypingEffect() {
 function initCounters() {
     const counters = document.querySelectorAll('.counter');
     if (!counters.length) return;
+
+    // Reduced motion: show the final numbers straight away, no animation.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        counters.forEach(c => {
+            const target = +c.getAttribute('data-target');
+            const suffix = c.getAttribute('data-suffix') || '';
+            c.innerText = target.toLocaleString() + suffix;
+        });
+        return;
+    }
 
     const animateCounter = (counter) => {
         const target = +counter.getAttribute('data-target');
@@ -259,8 +236,11 @@ function initCounters() {
 }
 
 /**
- * Contact Form Simulation
+ * Contact form: composes a real email to the plant inbox.
+ * Set CONTACT_EMAIL to the inbox that should receive enquiries.
  */
+const CONTACT_EMAIL = 'info@jadetextile.com';
+
 function initContactForm() {
     const contactForm = document.getElementById('contactForm');
     const successMessage = document.getElementById('success-message');
@@ -269,6 +249,33 @@ function initContactForm() {
 
     contactForm.addEventListener('submit', function (e) {
         e.preventDefault();
+
+        if (!contactForm.checkValidity()) {
+            contactForm.reportValidity();
+            return;
+        }
+
+        const val = (id) => {
+            const el = document.getElementById(id);
+            return el ? el.value.trim() : '';
+        };
+
+        const name = val('name');
+        const phone = val('phone');
+        const email = val('email');
+        const message = val('message');
+
+        const subject = `Website enquiry - ${name}`;
+        const body = [
+            `Name: ${name}`,
+            `Phone: ${phone}`,
+            ...(email ? [`Email: ${email}`] : []),
+            '',
+            message
+        ].join('\n');
+
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
         successMessage.classList.remove('hidden');
         successMessage.classList.add('flex');
     });

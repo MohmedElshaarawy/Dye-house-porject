@@ -4,39 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jade-Textile | Training & Assessments</title>
+    <meta name="description" content="Staff training and assessments for the Jade-Textile dye house in Ismailia: production, quality and safety modules with completion certificates.">
     
-    <!-- Google Fonts (Inter) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="icon" href="./imgs/logo.jpg" type="image/x-icon">
+    <link rel="icon" href="./imgs/logo.webp" type="image/x-icon">
     <link rel="stylesheet" href="./style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Tailwind Config -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        primary: '#1E3A8A',
-                        secondary: '#2563EB',
-                        accent: '#F59E0B',
-                        dark: '#0F172A',
-                        light: '#F8FAFC'
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="./assets/vendor/fontawesome/css/all.min.css">
     
     <!-- AOS Library CSS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="./assets/vendor/aos/aos.css" rel="stylesheet">
+    <!-- Tailwind: built locally (no CDN) -->
+    <link rel="stylesheet" href="./tailwind.css">
 </head>
 
 <body class="font-sans text-gray-800 bg-light antialiased selection:bg-secondary selection:text-white overflow-x-hidden">
@@ -50,7 +27,7 @@
                 <div class="flex-shrink-0 flex items-center">
                     <a href="./index.html" class="flex items-center gap-2 group">
                         <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white font-extrabold text-xl shadow-lg transform group-hover:scale-105 transition-transform overflow-hidden">
-                            <img src="imgs/logo.jpg" alt="logo" class="w-full h-full object-cover">
+                            <img src="imgs/logo.webp" alt="logo" class="w-full h-full object-cover">
                         </div>
                         <span class="font-bold text-xl sm:text-2xl text-primary tracking-wide">Jade<span class="text-secondary">Textile - Dye house</span></span>
                     </a>
@@ -113,7 +90,7 @@
                         <h2 class="text-xl sm:text-2xl font-bold text-gray-900 flex items-center gap-2">
                             <i class="fa-solid fa-award text-secondary"></i>
                             <span>البرامج التدريبية المتاحة</span>
-                            <span id="training-count-badge" class="text-xs bg-blue-100 text-secondary font-bold px-2.5 py-1 rounded-full">6 برامج</span>
+                            <span id="training-count-badge" class="text-xs bg-blue-100 text-blue-700 font-bold px-2.5 py-1 rounded-full">6 برامج</span>
                         </h2>
                         <p class="text-sm text-gray-500 mt-1" dir="rtl">تصفح التدريبات وقدم مباشرة لملء استمارة التكليف والتقييم الخاصة بكل تخصص</p>
                     </div>
@@ -145,7 +122,7 @@
                          data-aos="fade-up" data-aos-duration="800" data-aos-delay="100" 
                          class="training-card bg-white rounded-2xl shadow-md border-2 border-gray-200/90 overflow-hidden flex flex-col hover:shadow-2xl hover:border-secondary transition-all duration-300 group">
                         <div class="h-48 overflow-hidden relative border-b border-gray-100 bg-slate-900">
-                            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80" alt="تدريب تشغيل ماكينات الصباغة" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                            <img src="./imgs/photos/1581091226825-a6a2a5aee158-800.webp" alt="تدريب تشغيل ماكينات الصباغة" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20"></div>
                             <span class="absolute top-3 left-3 bg-primary/95 text-white text-xs font-bold px-3 py-1 rounded-lg backdrop-blur-md shadow-md flex items-center gap-1.5">
                                 <i class="fa-solid fa-industry text-accent text-xs"></i>
@@ -191,7 +168,7 @@
                          data-aos="fade-up" data-aos-duration="800" data-aos-delay="200" 
                          class="training-card bg-white rounded-2xl shadow-md border-2 border-gray-200/90 overflow-hidden flex flex-col hover:shadow-2xl hover:border-secondary transition-all duration-300 group">
                         <div class="h-48 overflow-hidden relative border-b border-gray-100 bg-slate-900">
-                            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80" alt="السلامة والصحة المهنية" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                            <img src="./imgs/photos/1504384308090-c894fdcc538d-800.webp" alt="السلامة والصحة المهنية" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20"></div>
                             <span class="absolute top-3 left-3 bg-primary/95 text-white text-xs font-bold px-3 py-1 rounded-lg backdrop-blur-md shadow-md flex items-center gap-1.5">
                                 <i class="fa-solid fa-shield-halved text-accent text-xs"></i>
@@ -237,7 +214,7 @@
                          data-aos="fade-up" data-aos-duration="800" data-aos-delay="300" 
                          class="training-card bg-white rounded-2xl shadow-md border-2 border-gray-200/90 overflow-hidden flex flex-col hover:shadow-2xl hover:border-secondary transition-all duration-300 group">
                         <div class="h-48 overflow-hidden relative border-b border-gray-100 bg-slate-900">
-                            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="ضبط جودة المنسوجات والألوان" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                            <img src="./imgs/photos/1522071820081-009f0129c71c-800.webp" alt="ضبط جودة المنسوجات والألوان" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20"></div>
                             <span class="absolute top-3 left-3 bg-primary/95 text-white text-xs font-bold px-3 py-1 rounded-lg backdrop-blur-md shadow-md flex items-center gap-1.5">
                                 <i class="fa-solid fa-vial text-accent text-xs"></i>
@@ -283,7 +260,7 @@
                          data-aos="fade-up" data-aos-duration="800" data-aos-delay="100" 
                          class="training-card bg-white rounded-2xl shadow-md border-2 border-gray-200/90 overflow-hidden flex flex-col hover:shadow-2xl hover:border-secondary transition-all duration-300 group">
                         <div class="h-48 overflow-hidden relative border-b border-gray-100 bg-slate-900">
-                            <img src="./imgs/bg2.jpeg" alt="السلامة الكيميائية" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                            <img src="./imgs/cards/bg2.webp" alt="السلامة الكيميائية" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20"></div>
                             <span class="absolute top-3 left-3 bg-primary/95 text-white text-xs font-bold px-3 py-1 rounded-lg backdrop-blur-md shadow-md flex items-center gap-1.5">
                                 <i class="fa-solid fa-flask-vial text-accent text-xs"></i>
@@ -329,7 +306,7 @@
                          data-aos="fade-up" data-aos-duration="800" data-aos-delay="200" 
                          class="training-card bg-white rounded-2xl shadow-md border-2 border-gray-200/90 overflow-hidden flex flex-col hover:shadow-2xl hover:border-secondary transition-all duration-300 group">
                         <div class="h-48 overflow-hidden relative border-b border-gray-100 bg-slate-900">
-                            <img src="./imgs/bg4.jpeg" alt="تشغيل ماكينات التجهيز" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                            <img src="./imgs/cards/bg4.webp" alt="تشغيل ماكينات التجهيز" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20"></div>
                             <span class="absolute top-3 left-3 bg-primary/95 text-white text-xs font-bold px-3 py-1 rounded-lg backdrop-blur-md shadow-md flex items-center gap-1.5">
                                 <i class="fa-solid fa-temperature-arrow-up text-accent text-xs"></i>
@@ -375,7 +352,7 @@
                          data-aos="fade-up" data-aos-duration="800" data-aos-delay="300" 
                          class="training-card bg-white rounded-2xl shadow-md border-2 border-gray-200/90 overflow-hidden flex flex-col hover:shadow-2xl hover:border-secondary transition-all duration-300 group">
                         <div class="h-48 overflow-hidden relative border-b border-gray-100 bg-slate-900">
-                            <img src="./imgs/photo-1620799140408-edc6dcb6d633.avif" alt="الفحص النهائي وتفريز الأقمشة" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                            <img src="./imgs/cards/quality-check.webp" alt="الفحص النهائي وتفريز الأقمشة" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20"></div>
                             <span class="absolute top-3 left-3 bg-primary/95 text-white text-xs font-bold px-3 py-1 rounded-lg backdrop-blur-md shadow-md flex items-center gap-1.5">
                                 <i class="fa-solid fa-clipboard-check text-accent text-xs"></i>
@@ -519,7 +496,7 @@
                 <div class="space-y-4">
                     <div class="flex items-center gap-2">
                         <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white font-extrabold text-lg shadow-lg overflow-hidden">
-                            <img src="imgs/logo.jpg" alt="logo" class="w-full h-full object-cover">
+                            <img src="imgs/logo.webp" alt="logo" class="w-full h-full object-cover">
                         </div>
                         <span class="font-bold text-xl text-white tracking-wide">Jade<span class="text-secondary">Textile</span></span>
                     </div>
@@ -556,7 +533,7 @@
                 </div>
             </div>
             <!-- Bottom Copyright Bar -->
-            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-400">
                 <p>&copy; 2026 Jade-Textile Dyehouse - Ismailia. All rights reserved.</p>
                 <div class="flex items-center gap-6">
                     <span class="hover:text-gray-400 cursor-pointer transition-colors">Privacy Policy</span>
@@ -568,7 +545,7 @@
     <!-- Footer End -->
 
     <!-- AOS Library JS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="./assets/vendor/aos/aos.js"></script>
     <script src="./main.js"></script>
 </body>
 </html>
